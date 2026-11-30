@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Guia offline de prova prática ROS 2: modelos Python, comandos e passos guiados com as convenções de RobComp/Insper.">
+<title>RobComp · Guia de prova prática ROS 2</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#192c40;--muted:#526477;--line:#d9e1e9;--accent:#075e75;--soft:#e8f5f8;--warning:#fff5db;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:.4rem .75rem;background:white;color:var(--accent)}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e49b28;outline-offset:3px}[hidden]{display:none!important}.skip{position:fixed;left:12px;top:-80px;background:white;padding:8px;z-index:9}.skip:focus{top:10px}
+aside{position:fixed;inset:0 auto 0 0;width:270px;padding:25px 22px;background:var(--paper);border-right:1px solid var(--line);overflow:auto}aside strong{font-size:1.25rem}aside p{font-size:.85rem;color:var(--muted)}nav a{display:block;padding:5px 8px;margin:2px 0;border-radius:6px;font-size:.91rem;text-decoration:none}nav a:hover{background:var(--soft)}nav .part{font-weight:750;margin-top:14px}main{max-width:1280px;margin-left:270px;padding:40px 4.5vw 70px}header{margin-bottom:30px}.eyebrow{color:var(--accent);text-transform:uppercase;font-weight:750;font-size:.8rem;letter-spacing:.1em}h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.13;max-width:850px;margin:12px 0 20px}h2{font-size:1.75rem;margin:45px 0 18px;line-height:1.25}h3{font-size:1.25rem;line-height:1.35;margin:0 0 14px}h4{margin:22px 0 9px}p{margin:10px 0 16px}.lead{font-size:1.1rem;max-width:850px;color:var(--muted)}.card{padding:24px;margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.note{background:var(--soft);border-left:4px solid var(--accent);padding:13px 16px;border-radius:6px;margin:16px 0}.warn{background:var(--warning);border-left-color:#b57600}.small,figcaption{font-size:.88rem;color:var(--muted)}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.searchbox{margin:22px 0;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}.searchbox label{display:block;font-weight:700}.searchbox input{width:100%;padding:12px;margin:8px 0;border:1px solid #8c9ead;border-radius:8px;background:white;color:var(--ink)}.searchbox output{display:block;font-size:.85rem;color:var(--muted)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em}p code,li code,td>code{background:#eef3f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{position:relative;margin:14px 0 20px;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:45px 17px 17px;overflow:auto;line-height:1.55;tab-size:4;max-height:650px}pre code{font-size:.82rem;white-space:pre}.copy{position:absolute;top:7px;right:8px;font-size:.75rem;padding:3px 10px}.kw{color:#7939a0;font-weight:650}.str{color:#136339}.comment{color:#556878;font-style:italic}.num{color:#91411a}.flow{padding:15px;background:var(--soft);border-radius:8px;font-weight:650;overflow-wrap:anywhere}.tablewrap{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f7;font-weight:750}td pre{min-width:250px;max-width:580px;margin:6px 0;font-size:.8rem}.cmdgroup{margin:25px 0}.cmdgroup h3{margin-top:24px}ul,ol{padding-left:24px}li{margin:8px 0}details{margin:15px 0}summary{cursor:pointer;font-weight:700;color:var(--accent)}.checks{padding:0;list-style:none}.checks label{display:flex;gap:10px;align-items:flex-start}.checks input{margin-top:7px;accent-color:var(--accent);width:17px;height:17px;flex-shrink:0}.checks input:checked+span{text-decoration:line-through;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:15px}.badge{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 10px;border-radius:30px;font-size:.8rem;margin-right:5px}
+@media(min-width:1600px){main{margin-right:auto}}@media(max-width:900px){aside{position:relative;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:3px 10px}nav a{display:inline-block}nav .part{margin-top:2px}main{margin:0;padding:24px 18px 55px}.card{padding:18px}pre{max-height:550px}h2{font-size:1.5rem}}@media print{body{background:white;font-size:10pt}aside,.searchbox,.tools,.copy,.skip{display:none!important}main{margin:0;max-width:none;padding:0}.card{border:0;padding:6px 0;break-inside:auto}pre{max-height:none;white-space:pre-wrap;overflow:visible;padding:10px;break-inside:auto}pre code{white-space:pre-wrap;font-size:8pt}table{font-size:8pt}h2,h3,h4{break-after:avoid}a{color:inherit}.searchable[hidden],tr[hidden],.cmdgroup[hidden]{display:block!important}tr[hidden]{display:table-row!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<aside aria-label="Índice lateral">
+<strong>RobComp / ROS 2</strong><p>Guia de consulta e prática · Insper<br>HTML offline · revisão em 29/11/2026</p>
+<nav aria-label="Índice">
+<a href="#inicio">Como usar e premissas</a>
+<a class="part" href="#parte1">Parte 1 · Resolver a prova</a>
+<a href="#preparacao">Preparar o ambiente</a><a href="#metodo">Método e escolha da ferramenta</a>
+<a href="#tipo-pub">Publisher</a><a href="#tipo-sub">Subscriber e QoS</a><a href="#tipo-service">Serviço e cliente</a><a href="#tipo-camera">Câmera</a><a href="#tipo-front">Movimento</a><a href="#tipo-fsm">Máquina de estados</a><a href="#tipo-param">Parâmetros</a><a href="#tipo-launch">Launch</a>
+<a class="part" href="#parte2">Parte 2 · Tabela de comandos</a><a href="#diagnostico">Erros e diagnóstico</a>
+<a class="part" href="#parte3">Parte 3 · Passos guiados</a>
+<a href="#passo31">3.1 Máquina reutilizável</a><a href="#passo32">3.2 Criar pacote</a><a href="#passo33">3.3 Publishers / Subscribers</a><a href="#passo34">3.4 Andar para frente</a><a href="#passo35">3.5 Acessar câmera</a>
+<a class="part" href="#final">Checklist pré-prova</a><a href="#fontes">Fontes e limites da verificação</a>
+</nav></aside>
+<main id="conteudo">
+<header id="inicio"><div class="eyebrow">Da leitura do enunciado à validação</div><h1>Guia de prova prática<br>Robótica Computacional</h1><p class="lead">Modelos completos em Python com rclpy, comandos de terminal e sequências de teste. Primeiro descubra o que entra, o que sai e quando a tarefa termina.</p><span class="badge">Sem internet para consultar</span><span class="badge">Código copiável</span><span class="badge">Índice e busca local</span>
+<div class="tools" style="margin-top:18px"><button id="baixar" type="button">Baixar este HTML</button><button id="imprimir" type="button">Imprimir / salvar PDF</button><button id="limpar-checks" type="button">Limpar checklists</button></div>
+<div class="note"><strong>Premissas explícitas.</strong> Os comandos são para Bash no Ubuntu do laboratório. Humble é apenas o exemplo de distribuição; confira a instalação. <code>~/colcon_ws</code> é o workspace de referência. O arquivo funciona offline; executar ROS, OpenCV e ferramentas gráficas exige que estejam instalados no computador.</div>
+<p><strong>Pacotes:</strong> <code>robcomp_util</code> é o pacote completo encontrado no anexo. <code>sub</code> aparece nas suas anotações como nome de pacote a criar: este guia o reconstrói para os exemplos. O ZIP <code>RobComp-main</code> reúne bases e notas; não é, sozinho, um pacote ROS instalável. Se <code>sub</code> já existir, integre os arquivos sem sobrescrever seu trabalho.</p>
+<p class="small">Os modelos abaixo são adaptações didáticas completas, não transcrições literais dos anexos. Os nomes <code>/prova/status</code> e <code>/prova/zerar</code> são novos, apenas para praticar; os tópicos de sensores e movimento vêm dos arquivos enviados.</p>
+</header>
+<div class="searchbox"><label for="busca">Buscar no guia e filtrar os comandos</label><input id="busca" type="search" placeholder="Ex.: QoS, source, câmera, /odom, entry_points" autocomplete="off"><output id="resultado" aria-live="polite">Digite para filtrar. Apague o texto para mostrar tudo.</output><button type="button" id="limpar-busca">Mostrar tudo</button></div>
+<noscript><p class="note">Ative o JavaScript local para busca, destaque, cópia, tabela de comandos e repetição dos modelos nos passos guiados. Os modelos originais e o índice continuam disponíveis abaixo.</p></noscript>
+<section id="parte1"><h2>Parte 1 · Passo a passo para a prova</h2>
+
+<article id="preparacao" class="card searchable"><h3>1.1 Preparar antes de programar</h3>
+<ul class="checks">
+<li><label><input type="checkbox" data-check="p1"><span>Iniciar o Ubuntu correto; conferir que o SSD foi montado e que os arquivos estão disponíveis. O Mac pode ser usado para ler este HTML e editar código; os exemplos de execução pressupõem o ambiente ROS do laboratório.</span></label></li>
+<li><label><input type="checkbox" data-check="p2"><span>Conferir a rede do robô, domínio ROS e processos de simulação/bringup. Estar no Wi-Fi correto é necessário, mas pode não ser suficiente.</span></label></li>
+<li><label><input type="checkbox" data-check="p3"><span>Carregar a distribuição instalada e depois o workspace em cada terminal de execução.</span></label></li>
+<li><label><input type="checkbox" data-check="p4"><span>Conferir <code>package.xml</code>, <code>setup.py</code>, <code>setup.cfg</code> e os executáveis; construir uma vez depois do conjunto de edições.</span></label></li>
+<li><label><input type="checkbox" data-check="p5"><span>Confirmar tipo e QoS dos tópicos antes de mover o robô; encerrar outros nós que publiquem velocidade.</span></label></li></ul>
+<pre><code class="language-bash"># Diagnóstico inicial: não muda o domínio nem a configuração da rede.
+ls /opt/ros
+printenv ROS_DISTRO ROS_DOMAIN_ID ROS_LOCALHOST_ONLY RMW_IMPLEMENTATION
+nmcli -f NAME,TYPE connection show --active
+type cb
+
+# Exemplo: use esta linha somente se a distribuição instalada for Humble.
+source /opt/ros/humble/setup.bash
+cd ~/colcon_ws
+colcon list
+colcon build --symlink-install --packages-up-to sub
+source ~/colcon_ws/install/setup.bash
+ros2 pkg prefix sub
+ros2 pkg executables sub
+ros2 topic list -t</code></pre>
+<p><code>cb</code> não é um comando padrão da ROS. Use <code>type cb</code> e, se for função Bash, <code>declare -f cb</code> para ver se faz build, muda diretório e também executa <code>source</code>. Não presuma esses comportamentos. Terminator e Terminal executam comandos no shell; abas e painéis têm ambientes próprios.</p>
+<p><strong>Fluxo:</strong> editar todos os arquivos necessários → salvar → build → source → reiniciar o nó → testar. O build opera sobre <em>pacotes</em>, não sobre um arquivo <code>odom.py</code> ou <code>test_odom.py</code> isolado. Com <code>--symlink-install</code>, alterações em módulos Python existentes costumam refletir sem novo build, mas mudanças de metadados, novos módulos, entry points e arquivos instalados pedem rebuild. Na prova, um build após o conjunto de mudanças evita dúvidas.</p>
+<p class="small">Para construir, prefira um terminal limpo com apenas a base ROS e os underlays necessários carregados; para executar, carregue o overlay construído. Isso reduz confusão com instalações antigas do mesmo pacote.</p>
+</article>
+<article id="metodo" class="card searchable"><h3>1.2 Resolver com uma sequência verificável</h3>
+<ol><li><strong>Ler:</strong> grife verbos, tópicos, tipos, unidades, restrições e critério de término.</li><li><strong>Especificar:</strong> escreva entrada → decisão → saída. Exemplo: <code>/odom</code> → deslocamento ≥ 0,5 m → <code>Twist()</code> zerado.</li><li><strong>Escolher:</strong> use a tabela abaixo. Um nó pode ter publishers, subscribers, serviços, parâmetros e timers ao mesmo tempo.</li><li><strong>Implementar:</strong> comece pelo modelo mais próximo; ajuste nomes, tipos, QoS, dependências e entry point.</li><li><strong>Testar por camadas:</strong> pacote encontrado → nó ativo → dados chegando → lógica correta → comando publicado → efeito observado.</li><li><strong>Validar:</strong> compare cada requisito do enunciado com uma evidência. Teste também ausência de sensor, término e Ctrl+C.</li></ol>
+<div class="tablewrap"><table><thead><tr><th>Indício no enunciado</th><th>Ferramenta</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>“Crie um programa ROS que…”</td><td>Nó: unidade de execução</td><td><code>class FirstNode(Node)</code></td></tr>
+<tr><td>“Publique”, “receba continuamente”, “a cada imagem”</td><td>Tópico + publisher/subscriber</td><td><code>/cmd_vel</code>, <code>/camera/image_raw</code></td></tr>
+<tr><td>“Solicite uma operação curta e obtenha resposta”</td><td>Serviço</td><td>Zerar contador com <code>Trigger</code></td></tr>
+<tr><td>“Envie objetivo, acompanhe progresso e permita cancelar”</td><td>Action ROS 2</td><td>Requer interface <code>.action</code> e <code>ActionServer/ActionClient</code></td></tr>
+<tr><td>“Configure sem editar o código”</td><td>Parâmetro</td><td><code>prefixo</code> declarado no nó</td></tr>
+<tr><td>“Inicie vários nós com uma configuração”</td><td>Launch</td><td><code>estudo.launch.py</code></td></tr>
+<tr><td>“Procure; depois ande; ao concluir, pare”</td><td>Máquina de estados dentro de um nó</td><td>Métodos + dicionário + timer</td></tr></tbody></table></div>
+<div class="note"><strong>Atenção ao vocabulário da disciplina:</strong> <code>base_action.py</code>, <code>Andar.reset()</code> e <code>base_control.py</code> organizam tarefas locais por estados. Não implementam o protocolo de Action ROS 2. Se a questão pedir objetivo, feedback e cancelamento formal, use a interface e o servidor de ação exigidos no enunciado; não invente campos de <code>robcomp_interfaces</code>.</div>
+<p><strong>Python essencial:</strong> <code>self</code> representa a instância; atributos em <code>self</code> são compartilhados entre métodos. Um callback é uma função chamada pelo executor quando chega uma mensagem, vence um timer ou chega uma requisição. Passe <code>self.control</code> ao timer, sem <code>()</code>. O <code>spin</code> permite que esses callbacks sejam processados.</p>
+</article>
+<article id="tipo-pub" class="card searchable"><h3>1.3 Tipo: criar publisher</h3>
+<p><strong>Reconheça:</strong> “publique uma mensagem a cada intervalo” ou “envie um comando”. Aqui o modelo envia <code>String</code> a cada 0,5 s, sem mover o robô. Salve em <code>~/colcon_ws/src/sub/sub/first_node.py</code>; registro e build estão no passo 3.2.</p>
+<pre id="modelo-pub"><code class="language-python">import rclpy
+from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+from std_msgs.msg import String
+
+
+class FirstNode(Node):
+    def __init__(self):
+        super().__init__('first_node')  # Nome do nó, não do executável.
+        self.declare_parameter('prefixo', 'Estudando ROS 2')
+        self.contador = 0  # Atributo: continua existindo entre callbacks.
+        self.pub = self.create_publisher(String, '/prova/status', 10)
+        self.timer = self.create_timer(0.5, self.control)  # 2 Hz nominais.
+
+    def control(self):
+        # Reler permite que ros2 param set tenha efeito durante a execução.
+        prefixo = self.get_parameter('prefixo').value
+        msg = String(data=f'{prefixo}: {self.contador}')
+        self.pub.publish(msg)  # Publica uma mensagem ROS, não uma str solta.
+        self.get_logger().info(msg.data)
+        self.contador += 1
+
+
+def main(args=None):
+    rclpy.init(args=args)  # Inicializa a comunicação ROS 2.
+    node = FirstNode()
+    try:
+        rclpy.spin(node)  # Processa timers, mensagens e demais callbacks.
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre><pre><code class="language-bash"># Terminal 1, após build e source:
+ros2 run sub first_node
+# Terminal 2, também com source:
+ros2 topic echo /prova/status
+ros2 topic hz /prova/status</code></pre>
+<p><strong>Valide:</strong> o campo <code>data</code> deve mostrar o prefixo e um contador crescente; a taxa recebida fica próxima de 2 Hz. <strong>Variações:</strong> trocar o tipo, tópico ou período; para <code>Bool</code>, usar <code>Bool(data=True)</code>. <strong>Erros:</strong> publicar um tipo Python puro; criar publisher novo a cada callback; esperar que uma única publicação volátil no construtor chegue a um subscriber que ainda não foi descoberto.</p>
+</article>
+<article id="tipo-sub" class="card searchable"><h3>1.4 Tipo: criar subscriber e ler odometria</h3>
+<p><strong>Reconheça:</strong> “ao receber”, “acompanhe a posição” ou “use o dado do sensor”. Salve em <code>~/colcon_ws/src/sub/sub/second_node.py</code>. O modelo recebe o status do publisher e a posição do tópico real <code>/odom</code>; a comunicação de status funciona mesmo sem robô.</p>
+<pre id="modelo-sub"><code class="language-python">import rclpy
+from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+from rclpy.qos import QoSProfile, ReliabilityPolicy
+from std_msgs.msg import String
+from nav_msgs.msg import Odometry
+
+
+class SecondNode(Node):
+    def __init__(self):
+        super().__init__('second_node')
+        self.ultimo_status = 'aguardando /prova/status'
+        self.x = self.y = None  # None significa: ainda não chegou odometria.
+        self.status_sub = self.create_subscription(
+            String, '/prova/status', self.status_callback, 10)
+        self.odom_sub = self.create_subscription(
+            Odometry, '/odom', self.odom_callback,
+            QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE))
+        self.timer = self.create_timer(0.5, self.control)
+
+    def status_callback(self, msg: String):
+        self.ultimo_status = msg.data  # Callback recebe a mensagem completa.
+
+    def odom_callback(self, msg: Odometry):
+        self.x = msg.pose.pose.position.x  # Posição em metros, não velocidade.
+        self.y = msg.pose.pose.position.y
+
+    def control(self):
+        pos = 'aguardando /odom' if self.x is None else (
+            f'x={self.x:.3f} m; y={self.y:.3f} m')
+        self.get_logger().info(f'{self.ultimo_status} | {pos}')
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SecondNode()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+<p><strong>Teste:</strong> execute <code>ros2 run sub second_node</code> em outro terminal e confira <code>ros2 node info /second_node</code>. Com o primeiro nó ativo, o texto muda. Com odometria ativa, aparecem <code>x</code> e <code>y</code>; sem ela, aparece “aguardando /odom”.</p>
+<p><strong>Variações:</strong> <code>msg.twist.twist.linear.x</code> lê velocidade na odometria; <code>msg.pose.pose.position.x</code> lê posição. <strong>Erros:</strong> confundir os dois campos; usar atributos antes da primeira mensagem; informar tipo diferente do publisher; bloquear callback com <code>while</code>, <code>input</code> ou espera longa.</p>
+<h4>QoS: conferir antes de culpar a lógica</h4>
+<p>O argumento <code>10</code> abrevia um perfil com fila de até dez amostras, confiabilidade RELIABLE e durabilidade VOLATILE no perfil usual rclpy. Nos anexos, <code>/odom</code> usa RELIABLE; câmera e laser usam BEST_EFFORT. Confirme o sistema ativo com <code>ros2 topic info /odom -v</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Publisher oferece</th><th>Subscriber solicita</th><th>Compatibilidade de confiabilidade</th></tr></thead><tbody><tr><td>RELIABLE</td><td>RELIABLE</td><td>Sim</td></tr><tr><td>RELIABLE</td><td>BEST_EFFORT</td><td>Sim</td></tr><tr><td>BEST_EFFORT</td><td>RELIABLE</td><td>Não</td></tr><tr><td>BEST_EFFORT</td><td>BEST_EFFORT</td><td>Sim</td></tr></tbody></table></div>
+<p class="small">A tabela isola apenas confiabilidade; outras políticas também podem impedir comunicação. Se o publisher de <code>/odom</code> for BEST_EFFORT, ajuste a assinatura do exemplo para BEST_EFFORT. Uma fila maior não corrige incompatibilidade de QoS.</p>
+</article>
+<article id="tipo-service" class="card searchable"><h3>1.5 Tipo: serviço com resposta e cliente</h3>
+<p><strong>Reconheça:</strong> uma solicitação pontual precisa retornar sucesso ou resultado. Este serviço zera um contador do próprio servidor; não controla o robô. <code>/prova/zerar</code> é um nome didático novo. Salve o servidor em <code>~/colcon_ws/src/sub/sub/service_node.py</code>.</p>
+<pre id="modelo-service"><code class="language-python">import rclpy
+from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+from std_srvs.srv import Trigger
+
+
+class ServiceNode(Node):
+    def __init__(self):
+        super().__init__('service_node')
+        self.contador = 0
+        self.timer = self.create_timer(1.0, self.contar)
+        self.srv = self.create_service(
+            Trigger, '/prova/zerar', self.zerar_callback)
+
+    def contar(self):
+        self.contador += 1
+
+    def zerar_callback(self, request, response):
+        # Trigger.Request não tem campos; Response tem success e message.
+        self.contador = 0
+        response.success = True
+        response.message = 'Contador zerado.'
+        self.get_logger().info(response.message)
+        return response  # O retorno da resposta é obrigatório.
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = ServiceNode()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+<details><summary>Cliente Python completo: service_client.py</summary><p>Salve em <code>~/colcon_ws/src/sub/sub/service_client.py</code>. A espera pelo resultado fica no <code>main</code>, fora de callbacks.</p>
+<pre id="modelo-client"><code class="language-python">import rclpy
+from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+from std_srvs.srv import Trigger
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = Node('service_client')
+    client = node.create_client(Trigger, '/prova/zerar')
+    try:
+        if not client.wait_for_service(timeout_sec=5.0):
+            node.get_logger().error('Serviço indisponível após 5 s.')
+            return
+        future = client.call_async(Trigger.Request())
+        # Aqui estamos no main, fora de callbacks: podemos aguardar o future.
+        rclpy.spin_until_future_complete(node, future, timeout_sec=5.0)
+        if not future.done():
+            node.get_logger().error('Resposta não chegou em 5 s.')
+            future.cancel()
+        elif future.exception() is not None:
+            node.get_logger().error(str(future.exception()))
+        else:
+            result = future.result()
+            node.get_logger().info(f'{result.success}: {result.message}')
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre></details><pre><code class="language-bash"># Terminal 1:
+ros2 run sub service_node
+# Terminal 2: escolha o teste por CLI ou execute o cliente Python.
+ros2 service list -t
+ros2 interface show std_srvs/srv/Trigger
+ros2 service call /prova/zerar std_srvs/srv/Trigger '{}'
+ros2 run sub service_client</code></pre>
+<p><strong>Esperado:</strong> resposta com <code>success=True</code> e “Contador zerado.”. <strong>Variações:</strong> <code>SetBool</code> leva um booleano na requisição; outros tipos podem ter campos diferentes, sempre confira com <code>ros2 interface show</code>. <strong>Erros:</strong> esquecer <code>return response</code>; chamar serviço inexistente; fazer espera síncrona dentro de callback do mesmo executor e causar bloqueio.</p>
+</article>
+<article id="tipo-camera" class="card searchable"><h3>1.6 Tipo: ler câmera do robô</h3>
+<p><strong>Reconheça:</strong> “processe a imagem”, “identifique a cor” ou “encontre o centro do objeto”. Salve em <code>~/colcon_ws/src/sub/sub/image_subscriber.py</code>. O modelo mantém <code>ImageNode</code>, <code>image_tool_node</code> e <code>/vision/image_flag</code> da base anexada; usa uma assinatura compatível com publishers BEST_EFFORT ou RELIABLE.</p>
+<pre id="modelo-camera"><code class="language-python">import cv2
+import rclpy
+from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
+from rclpy.qos import QoSProfile, ReliabilityPolicy
+from sensor_msgs.msg import Image, CompressedImage
+from std_msgs.msg import String
+from cv_bridge import CvBridge, CvBridgeError
+
+
+class ImageNode(Node):
+    def __init__(self):
+        super().__init__('image_tool_node')  # Mesmo nome da base anexada.
+        self.bridge = CvBridge()
+        self.frame = None
+        self.running = True
+        self.mostrar = self.declare_parameter('mostrar', True).value
+        self.comprimida = self.declare_parameter('comprimida', False).value
+        padrao = ('/camera/image_raw/compressed' if self.comprimida
+                  else '/camera/image_raw')
+        topico = self.declare_parameter('topico_imagem', padrao).value
+        tipo = CompressedImage if self.comprimida else Image
+        self.image_sub = self.create_subscription(
+            tipo, topico, self.image_callback,
+            QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
+        self.flag_sub = self.create_subscription(
+            String, '/vision/image_flag', self.flag_callback,
+            QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
+        self.timer = self.create_timer(0.05, self.control)
+        self.get_logger().info(f'Esperando {tipo.__name__} em {topico}')
+
+    def flag_callback(self, msg):
+        self.running = msg.data.strip().lower() != 'false'
+
+    def image_callback(self, msg):
+        if not self.running:
+            return
+        try:
+            if self.comprimida:
+                frame = self.bridge.compressed_imgmsg_to_cv2(msg, 'bgr8')
+            else:
+                frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+        except (CvBridgeError, cv2.error) as erro:
+            self.get_logger().error(f'Falha na conversão: {erro}')
+            return
+        if self.frame is None:
+            self.get_logger().info(f'Primeira imagem: {frame.shape}')
+        self.frame = frame  # Matriz NumPy em BGR: pronta para processamento.
+
+    def control(self):
+        if not self.mostrar or not self.running or self.frame is None:
+            return
+        cv2.imshow('Camera ROS 2 - q fecha a janela', self.frame)
+        if cv2.waitKey(1) &amp; 0xFF == ord('q'):
+            self.mostrar = False
+            cv2.destroyAllWindows()  # Nó continua ativo, sem a janela.
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = ImageNode()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        try:
+            cv2.destroyAllWindows()
+        except cv2.error:
+            pass  # OpenCV sem suporte a janelas: mostrar:=false.
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+<p><strong>Teste mínimo:</strong> <code>ros2 run sub image_subscriber</code>. É preciso receber imagem para surgir o primeiro frame. Para compressed: <code>ros2 run sub image_subscriber --ros-args -p comprimida:=true</code>. O passo 3.5 traz a sequência de diagnóstico e variações.</p>
+<p><strong>Erros:</strong> trocar somente o nome do tópico e manter o tipo errado; usar <code>cv2.VideoCapture(0)</code> esperando acessar uma câmera remota ROS; esquecer <code>waitKey</code>; tratar BGR como RGB. Para imagens compressed, alteram-se juntos tipo, tópico e método do bridge, como no modelo. Os parâmetros de assinatura são lidos na inicialização: alterá-los por <code>ros2 param set</code> não recria a assinatura.</p>
+<p class="small">A ativação de YOLO não é necessária para ler a câmera. O anexo publica indevidamente <code>True</code> num publisher de Bool; a forma correta é <code>Bool(data=True)</code>, com descoberta/entrega tratadas conforme o contrato do detector. O modelo não depende de YOLO ou de pesos externos.</p>
+</article>
+<article id="tipo-front" class="card searchable"><h3>1.7 Tipo: movimentar e parar por tempo</h3>
+<p><strong>Reconheça:</strong> “ande a uma velocidade durante alguns segundos”. Salve em <code>~/colcon_ws/src/sub/sub/frente.py</code>. Publica <code>Twist</code> no tópico real <code>/cmd_vel</code>, anda a 0,1 m/s por 3 s e mantém zero após terminar.</p>
+<div class="note warn">Teste em área livre, com o robô apoiado no chão e somente este controlador de velocidade ativo. Este modelo não lê obstáculos. A parada no encerramento faz tentativas de publicação; perda de rede, energia ou encerramento forçado ainda exige a proteção/watchdog da base.</div>
+<pre id="modelo-front"><code class="language-python">import time
+import rclpy
+from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
+from geometry_msgs.msg import Twist
+
+
+class Frente(Node):
+    def __init__(self):
+        super().__init__('frente_node')
+        self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.inicio = None
+        self.finalizou = False
+        self.timer = self.create_timer(0.1, self.control)  # Comandos a 10 Hz.
+
+    def control(self):
+        agora = self.get_clock().now()
+        if self.inicio is None:
+            self.inicio = agora
+        dt = (agora - self.inicio).nanoseconds / 1e9
+        msg = Twist()  # Nasce com todas as velocidades em zero.
+        if dt &lt; 3.0 and not self.finalizou:
+            msg.linear.x = 0.1  # m/s; para frente no referencial da base.
+        else:
+            if not self.finalizou:
+                self.get_logger().info('3 s completos: mantendo velocidade zero.')
+            self.finalizou = True  # Não reinicia sozinho após terminar.
+        self.cmd_vel_pub.publish(msg)  # Continua enviando zero após 3 s.
+
+
+def main(args=None):
+    # Mantém o contexto ativo durante o finally após Ctrl+C no terminal.
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    node = Frente()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.timer.cancel()  # Impede novos comandos de avanço.
+        if rclpy.ok():
+            for _ in range(3):  # Tentativas de entrega antes de destruir o nó.
+                node.cmd_vel_pub.publish(Twist())
+                time.sleep(0.05)  # Somente no encerramento, fora de callbacks.
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+<p><strong>Variações:</strong> <code>angular.z</code> em rad/s gira no plano; no referencial usual da base, positivo gira à esquerda. Use <code>linear.x</code> em m/s para avanço. <strong>Erros:</strong> publicar só uma vez; zerar uma variável sem publicar; manter um teleop competindo; esperar precisão de distância com tempo. O valor ideal <code>0,1 × 3 = 0,3 m</code> é estimativa em malha aberta, não garantia física.</p>
+<p class="small">O main usa <code>SignalHandlerOptions.NO</code> para tratar o Ctrl+C normal sem invalidar antes o contexto de publicação. Não implemente limpeza demorada dentro do callback. Com <code>use_sim_time:=true</code>, timers e duração ROS dependem de <code>/clock</code>; sem relógio da simulação, o programa pode parecer parado.</p>
+</article>
+<article id="tipo-fsm" class="card searchable"><h3>1.8 Tipo: máquina de estados com odometria</h3>
+<p><strong>Reconheça:</strong> o comportamento tem etapas e critérios diferentes de transição. Salve em <code>~/colcon_ws/src/sub/sub/maquina_estados.py</code>. O modelo mantém <code>robot_state</code>, <code>state_machine</code> e <code>control</code> das bases; reutiliza o callback de <code>robcomp_util.odom.Odom</code> num único nó.</p>
+<p class="flow">aguardar → [odometria recente] → andar → [deslocamento ≥ 0,5 m] → stop → done<br>andar → [sem odometria por mais de 0,8 s] → stop</p>
+<pre id="modelo-fsm"><code class="language-python">import math
+import time
+import rclpy
+from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
+from rclpy.qos import QoSProfile, ReliabilityPolicy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from robcomp_util.odom import Odom  # Classe real do ZIP anexado.
+
+
+class MaquinaEstados(Node, Odom):
+    def __init__(self):
+        Node.__init__(self, 'maquina_estados')  # Inicializa Node uma única vez.
+        self.x = self.y = self.yaw = None
+        self.ultima_odom = None
+        self.origem = None
+        self.robot_state = 'aguardar'
+        self.state_machine = {
+            'aguardar': self.aguardar,  # Referência ao método: sem parênteses.
+            'andar': self.andar,
+            'stop': self.stop,
+            'done': self.done,
+        }
+        self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        # Reutiliza o callback de Odom, sem o spin_once bloqueante do seu __init__.
+        self.odom_sub = self.create_subscription(
+            Odometry, '/odom', self.receber_odom,
+            QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE))
+        self.timer = self.create_timer(0.1, self.control)  # Um único timer.
+
+    def receber_odom(self, msg):
+        x = msg.pose.pose.position.x
+        y = msg.pose.pose.position.y
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return  # Mensagens inválidas não renovam a validade do sensor.
+        Odom.odom_callback(self, msg)  # API real: atualiza x, y e yaw.
+        self.ultima_odom = time.monotonic()  # Idade desde a recepção local.
+
+    def aguardar(self):
+        if (self.ultima_odom is not None
+                and time.monotonic() - self.ultima_odom &lt; 0.8):
+            self.origem = (self.x, self.y)
+            self.robot_state = 'andar'  # Neste ciclo ainda publica zero.
+
+    def andar(self):
+        distancia = math.hypot(self.x - self.origem[0],
+                              self.y - self.origem[1])
+        if distancia &gt;= 0.5:  # Deslocamento desde o início, em metros.
+            self.robot_state = 'stop'
+        else:
+            self.twist.linear.x = 0.1
+
+    def stop(self):
+        self.robot_state = 'done'  # Twist já está zerado pelo control.
+
+    def done(self):
+        pass  # Mantém a publicação periódica de zero; não reinicia a tarefa.
+
+    def control(self):
+        self.twist = Twist()  # Evita carregar velocidade do estado anterior.
+        anterior = self.robot_state
+        if (self.robot_state == 'andar'
+                and (self.ultima_odom is None
+                     or time.monotonic() - self.ultima_odom &gt; 0.8)):
+            self.robot_state = 'stop'  # Sensor parou: interrompe o movimento.
+        self.state_machine[self.robot_state]()  # Executa só o estado atual.
+        self.cmd_vel_pub.publish(self.twist)  # Único publicador no ciclo normal.
+        if anterior != self.robot_state:
+            self.get_logger().info(f'{anterior} -&gt; {self.robot_state}')
+
+
+def main(args=None):
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    node = MaquinaEstados()
+    try:
+        rclpy.spin(node)  # Não há spins aninhados nem while dentro de estados.
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.timer.cancel()
+        if rclpy.ok():
+            for _ in range(3):
+                node.cmd_vel_pub.publish(Twist())
+                time.sleep(0.05)
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+<p><strong>Por que o construtor é diferente do anexo?</strong> O <code>Odom.__init__</code> original chama <code>spin_once</code> sem timeout e pode bloquear. O modelo inicializa <code>Node</code>, cria a assinatura explicitamente e reaproveita <code>Odom.odom_callback</code>. Assim não exige editar o utilitário para funcionar. O tempo de recepção usa relógio monotônico local: detecta falta de mensagens, mas não autentica idade do dado de origem.</p>
+<p><strong>Variações:</strong> acrescente estados como métodos ou como classes com método <code>executar(node)</code>; o dicionário deve guardar funções a chamar. <strong>Erros:</strong> chamar todos os estados na construção do dicionário; transição para chave inexistente; múltiplos timers disputando <code>/cmd_vel</code>; esquecer de zerar a velocidade ao trocar de estado. O passo 3.1 explica a reutilização e a validação.</p>
+</article>
+<article id="tipo-param" class="card searchable"><h3>1.9 Tipo: parâmetros sem editar o código</h3>
+<p><strong>Reconheça:</strong> o enunciado pede nome, limiar, ganho ou opção configurável. O arquivo completo é o mesmo <code>first_node.py</code> já registrado; não crie um segundo nó de mesmo nome simultaneamente. Nele, <code>declare_parameter</code> define nome, tipo inicial e padrão; <code>get_parameter</code> lê o valor vigente.</p>
+<div data-reuse="modelo-pub"><a href="#modelo-pub">Abrir o código completo e copiável do modelo.</a></div><pre><code class="language-bash"># Iniciar com valor diferente:
+ros2 run sub first_node --ros-args -p prefixo:="Revisando"
+# Em outro terminal, com o nó rodando:
+ros2 param get /first_node prefixo
+ros2 param set /first_node prefixo "Prova"
+ros2 param dump /first_node &gt; first_node.yaml</code></pre>
+<p><strong>Esperado:</strong> as próximas mensagens usam “Prova”. <strong>Variações:</strong> <code>declare_parameter('ganho', 0.5)</code> cria parâmetro double; mantenha o tipo ao alterar. Para valores físicos, valide limites e finitude; uma callback de validação devolve <code>SetParametersResult</code> e pode rejeitar atualizações. <strong>Erros:</strong> ler parâmetro apenas no construtor e esperar mudança automática do comportamento; confundir argumento de launch com parâmetro; tentar atribuir inteiro a parâmetro declarado string.</p>
+</article>
+<article id="tipo-launch" class="card searchable"><h3>1.10 Tipo: iniciar vários nós por launch</h3>
+<p><strong>Reconheça:</strong> “execute os nós juntos”, “configure parâmetros no início”. Salve em <code>~/colcon_ws/src/sub/launch/estudo.launch.py</code>. Launch é Python, porém não é um nó rclpy: a função de entrada é <code>generate_launch_description</code>.</p>
+<pre id="modelo-launch"><code class="language-python">from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node  # Este Node descreve um processo ROS.
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def generate_launch_description():
+    prefixo = LaunchConfiguration('prefixo')
+    return LaunchDescription([
+        DeclareLaunchArgument('prefixo', default_value='Estudando ROS 2'),
+        Node(
+            package='sub', executable='first_node', name='first_node',
+            output='screen',
+            parameters=[{'prefixo': ParameterValue(prefixo, value_type=str)}]),
+        Node(
+            package='sub', executable='second_node', name='second_node',
+            output='screen'),
+    ])</code></pre><pre><code class="language-bash"># Após instalar o launch via setup.py, fazer build e source:
+ros2 launch sub estudo.launch.py prefixo:="Revisando"
+ros2 launch sub estudo.launch.py --show-args</code></pre>
+<p><strong>Esperado:</strong> os dois nós iniciam, o primeiro publica e o segundo recebe status. <strong>Variações:</strong> a ação <code>Node(..., remappings=[('/prova/status', '/outro_status')])</code> permite remapear tópicos; ajuste os dois lados se ambos devam se conectar. <strong>Erros:</strong> esquecer de instalar <code>launch/*.launch.py</code> em <code>data_files</code>; colocar o arquivo na pasta interna de módulos e esperar instalação automática; confundir <code>nome:=valor</code> de launch com <code>--ros-args -p nome:=valor</code> de um executável.</p>
+</article>
+</section><section id="parte2"><h2>Parte 2 · Tabela de comandos possíveis</h2><p>Todos os exemplos pressupõem os pacotes necessários instalados e o ambiente carregado. As saídas são <strong>ilustrativas</strong>: nomes adicionais, caminhos, números e formato dos logs podem variar por distribuição e execução. <code>PACOTE</code>, <code>TOPICO</code> e outros termos em maiúsculas indicam valores a substituir.</p><p>Use a busca no topo para filtrar linhas e conteúdo. Os comandos de execução ficam ativos até Ctrl+C, salvo quando a própria opção encerra a ferramenta. Antes de usar uma opção desconhecida, consulte <code>COMANDO --help</code>. Para tipos e campos, use <code>ros2 interface show TIPO</code>.</p><div id="comandos"></div></section>
+<article id="diagnostico" class="card searchable"><h3>Diagnóstico: sintoma → verificação → correção</h3>
+<div class="tablewrap"><table><thead><tr><th>Sintoma</th><th>Verifique</th><th>Correção provável</th></tr></thead><tbody>
+<tr><td>Package not found</td><td><code>colcon list</code>, <code>ros2 pkg prefix sub</code></td><td>Build sem erro e source no terminal atual; confira se o pacote está realmente em src.</td></tr>
+<tr><td>No executable found</td><td><code>ros2 pkg executables sub</code></td><td>Corrigir console_scripts e setup.cfg; rebuild, source e reiniciar.</td></tr>
+<tr><td>ModuleNotFoundError</td><td>Arquivo na pasta interna correta? <code>__init__.py</code>? Dependência presente?</td><td>Nome de módulo correto, dependência no package.xml e instalada. Declarar dependência não a baixa automaticamente.</td></tr>
+<tr><td>Só /rosout e /parameter_events</td><td>Robô/simulador ativo, rede, domínio, ROS_LOCALHOST_ONLY e middleware</td><td>Restabelecer descoberta e bringup conforme ambiente do laboratório. O robô estar em cima da mesa, por si só, não explica a falta dos tópicos.</td></tr>
+<tr><td>Tópico existe, callback não executa</td><td><code>ros2 topic info TOPICO -v</code>, tipo e QoS, spin ativo</td><td>Ajustar nome/tipo/QoS; remover bloqueios. Nome relativo cmd_vel muda com namespace; /cmd_vel é absoluto.</td></tr>
+<tr><td>Janela de câmera preta ou vazia</td><td><code>ros2 topic hz</code>, rqt_image_view, tipo e transporte</td><td>Separar ausência de mensagens, falha de conversão, problema gráfico e frame realmente escuro.</td></tr>
+<tr><td>Robô não anda ou treme</td><td><code>ros2 topic info /cmd_vel -v</code>, <code>echo</code>, estado e conexão</td><td>Eliminar controladores concorrentes; confirmar valores e subscriber da base; verificar alimentação/parada da base.</td></tr>
+<tr><td>Programa trava antes do timer</td><td>Construtores com <code>spin_once</code>, loops ou espera de sensor</td><td>Inicializar flags/None, criar assinaturas e deixar o spin principal processar callbacks.</td></tr>
+<tr><td>AttributeError em x, yaw, dt ou front</td><td>O atributo só é criado em um callback ainda não executado?</td><td>Inicializar e testar prontidão. Um spin_once não garante que a callback desejada foi executada.</td></tr>
+</tbody></table></div>
+<details><summary>Correções específicas dos arquivos anexados</summary><ul>
+<li><code>robcomp_util/package.xml</code> usa, mas não declara, <code>nav_msgs</code> e <code>python3-numpy</code>. Acrescente essas dependências no pacote utilitário se estiver usando a cópia enviada.</li>
+<li>Em <code>laser.py</code>, <code>dados[-opening:0]</code> é uma fatia vazia. Para a convenção de índices do exemplo, a união correta é <code>dados[-opening:] + dados[:opening]</code>. Não generalize: use <code>angle_min + i * angle_increment</code> para localizar o setor frontal em outro scan.</li>
+<li>Desconsidere distâncias não finitas ou fora de <code>[range_min, range_max]</code>. “Não há leitura válida” não deve virar “caminho livre”. Índices 90/180/270 não são universais.</li>
+<li><code>Odom</code> expõe x, y e yaw; <code>[-1]</code> seleciona yaw da tupla roll, pitch, yaw. A versão do anexo usa <code>arcsin</code> sem limitar o argumento: numa revisão do utilitário, use clip em [-1,1] contra arredondamento.</li>
+<li><code>Andar.reset(distancia)</code> estima duração por distância/velocidade. Se a questão exigir distância medida, use odometria, como no modelo deste guia.</li>
+<li>A base de ação pode chamar <code>timer.cancel()</code> com timer já igual a None. Faça a parada idempotente, teste a existência do timer e mantenha <code>done</code> separado de <code>stop</code>.</li>
+<li><code>from RobComp.base_action import Acao</code> na base de controle não é um import válido só porque existe um ZIP com esse nome. Instale um pacote Python real e importe seu módulo correto.</li>
+<li>Em herança múltipla, <code>super()</code> segue a MRO, não chama “todos os pais” indiscriminadamente. Os mixins dos anexos não são todos cooperativos: use inicialização explícita e não inicialize Node duas vezes. O modelo de estados evita os construtores bloqueantes dos mixins.</li>
+<li>Os arquivos <code>Capitulo*.py</code> contêm notas e trechos de terminal: não suponha que todos sejam scripts executáveis completos. Os modelos deste guia separam Python, Bash e configuração.</li></ul></details>
+</article>
+<section id="parte3"><h2>Parte 3 · Passos guiados com código pronto</h2>
+<article id="passo31" class="card searchable"><h3>3.1 Montar uma máquina de estados reutilizável</h3>
+<ol><li>Garanta o pacote <code>robcomp_util</code> em <code>~/colcon_ws/src/robcomp_util</code>, com package.xml imediatamente nessa pasta; não coloque apenas uma pasta externa que contém outra cópia do pacote.</li><li>Crie <code>maquina_estados.py</code> na pasta interna <code>sub/sub</code>. Os estados são métodos; <code>robot_state</code> escolhe um deles a cada ciclo.</li><li>Inicialize sensores com None e guarde a origem só depois de chegar odometria válida. O timer começa com comando zero.</li><li>Faça cada estado atualizar decisão/velocidade e retornar rapidamente. Apenas <code>control</code> publica durante a execução normal; a limpeza final também publica zero.</li><li>Registre o entry point, construa e carregue o workspace conforme 3.2. Execute apenas um modelo de movimento de cada vez.</li></ol>
+<p class="flow">aguardar — odometria recente → andar — distância atingida ou sensor ausente → stop → done</p>
+<div data-reuse="modelo-fsm"><a href="#modelo-fsm">Abrir o código completo e copiável do modelo.</a></div><pre><code class="language-bash">cd ~/colcon_ws
+colcon build --symlink-install --packages-up-to sub
+source ~/colcon_ws/install/setup.bash
+ros2 run sub maquina_estados
+# Em outro terminal com source, observe:
+ros2 topic echo /cmd_vel
+ros2 topic hz /odom</code></pre>
+<p><strong>Validação guiada:</strong> sem odometria, deve continuar em aguardar com velocidade zero. Com odometria recente, muda para andar; ao atingir 0,5 m, mantém zero em done. Se o fluxo de odometria parar por mais de 0,8 s durante o avanço, deve parar. Faça o teste de perda de sensor em simulação. O exemplo mede deslocamento em linha reta desde a origem, não comprimento acumulado de uma trajetória curva, e não inclui detecção de obstáculos.</p>
+<p><strong>Reutilizar em outra questão:</strong> troque o critério de transição e os métodos dos estados; mantenha a estrutura de timer, prontidão e publicação. Para giro por yaw, normalize o erro com <code>atan2(sin(alvo-yaw), cos(alvo-yaw))</code>; compare radianos, não graus. Uma arquitetura por classes de estado pode ser usada, mas não é necessário criar um nó ROS para cada estado.</p>
+</article>
+<article id="passo32" class="card searchable"><h3>3.2 Criar um pacote ament_python do começo ao run</h3>
+<p>Execute a criação apenas se o pacote <code>sub</code> ainda não existir. Se usar outro nome, atualize pasta, imports, metadados, entry points e comandos. <code>robcomp_util</code> é dependência local vinda do ZIP; não é necessário recriar esse pacote.</p>
+<pre><code class="language-bash">mkdir -p ~/colcon_ws/src
+cd ~/colcon_ws/src
+ros2 pkg create --build-type ament_python sub --license Apache-2.0 --dependencies rclpy std_msgs geometry_msgs nav_msgs sensor_msgs std_srvs cv_bridge robcomp_util
+cd ~/colcon_ws/src/sub
+mkdir -p launch
+# Crie os arquivos Python com os modelos da Parte 1 e salve-os na pasta sub/.</code></pre>
+<h4>Estrutura: caminhos relativos a ~/colcon_ws/src/sub</h4>
+<div class="tablewrap"><table><thead><tr><th>Caminho</th><th>Conteúdo / função</th></tr></thead><tbody>
+<tr><td><code>package.xml</code></td><td>Manifesto e dependências ROS</td></tr><tr><td><code>setup.py</code></td><td>Instalação, arquivos e executáveis</td></tr><tr><td><code>setup.cfg</code></td><td>Diretório de instalação dos executáveis</td></tr><tr><td><code>resource/sub</code></td><td>Arquivo marcador vazio, criado pelo pkg create</td></tr><tr><td><code>sub/__init__.py</code></td><td>Arquivo vazio que identifica o pacote Python</td></tr><tr><td><code>sub/first_node.py</code>, <code>sub/second_node.py</code></td><td>Modelos de publisher e subscriber</td></tr><tr><td><code>sub/service_node.py</code>, <code>sub/service_client.py</code></td><td>Servidor e cliente do serviço</td></tr><tr><td><code>sub/frente.py</code>, <code>sub/maquina_estados.py</code></td><td>Exemplos alternativos de movimento</td></tr><tr><td><code>sub/image_subscriber.py</code></td><td>Câmera</td></tr><tr><td><code>launch/estudo.launch.py</code></td><td>Arquivo launch mostrado em 1.10</td></tr></tbody></table></div>
+<h4>setup.py completo</h4>
+<pre id="modelo-setup"><code class="language-python">from glob import glob
+from setuptools import find_packages, setup
+
+package_name = 'sub'
+
+setup(
+    name=package_name,
+    version='0.0.1',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+         ['resource/' + package_name]),  # Marcador do índice ament.
+        ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
+    ],
+    install_requires=['setuptools'],  # Dependências ROS ficam no package.xml.
+    zip_safe=True,
+    maintainer='Vivi',
+    maintainer_email='vivi@example.com',  # Substitua pelo seu e-mail.
+    description='Modelos de estudo para RobComp',
+    license='Apache-2.0',
+    entry_points={
+        'console_scripts': [
+            'first_node = sub.first_node:main',
+            'second_node = sub.second_node:main',
+            'service_node = sub.service_node:main',
+            'service_client = sub.service_client:main',
+            'frente = sub.frente:main',
+            'maquina_estados = sub.maquina_estados:main',
+            'image_subscriber = sub.image_subscriber:main',
+        ],
+    },
+)</code></pre>
+<p><strong>Leitura do entry point:</strong> em <code>frente = sub.frente:main</code>, o primeiro nome é o executável de <code>ros2 run</code>, o segundo é pacote.módulo e o último é a função. Não acrescente <code>.py</code> no comando run. Para console_scripts, não é necessário tornar o módulo executável com chmod.</p>
+<h4>setup.cfg completo</h4>
+<pre><code class="language-ini">[develop]
+script_dir=$base/lib/sub
+[install]
+install_scripts=$base/lib/sub</code></pre>
+<h4>package.xml completo</h4>
+<pre id="modelo-package"><code class="language-xml">&lt;?xml version="1.0"?&gt;
+&lt;package format="3"&gt;
+  &lt;name&gt;sub&lt;/name&gt;
+  &lt;version&gt;0.0.1&lt;/version&gt;
+  &lt;description&gt;Modelos de estudo para RobComp&lt;/description&gt;
+  &lt;maintainer email="vivi@example.com"&gt;Vivi&lt;/maintainer&gt;
+  &lt;license&gt;Apache-2.0&lt;/license&gt;
+  &lt;buildtool_depend&gt;ament_python&lt;/buildtool_depend&gt;
+  &lt;depend&gt;rclpy&lt;/depend&gt;
+  &lt;depend&gt;std_msgs&lt;/depend&gt;
+  &lt;depend&gt;geometry_msgs&lt;/depend&gt;
+  &lt;depend&gt;nav_msgs&lt;/depend&gt;
+  &lt;depend&gt;sensor_msgs&lt;/depend&gt;
+  &lt;depend&gt;std_srvs&lt;/depend&gt;
+  &lt;depend&gt;cv_bridge&lt;/depend&gt;
+  &lt;depend&gt;robcomp_util&lt;/depend&gt;
+  &lt;exec_depend&gt;python3-opencv&lt;/exec_depend&gt;
+  &lt;exec_depend&gt;python3-numpy&lt;/exec_depend&gt;
+  &lt;exec_depend&gt;launch&lt;/exec_depend&gt;
+  &lt;exec_depend&gt;launch_ros&lt;/exec_depend&gt;
+  &lt;test_depend&gt;ament_copyright&lt;/test_depend&gt;
+  &lt;test_depend&gt;ament_flake8&lt;/test_depend&gt;
+  &lt;test_depend&gt;ament_pep257&lt;/test_depend&gt;
+  &lt;test_depend&gt;python3-pytest&lt;/test_depend&gt;
+  &lt;export&gt;
+    &lt;build_type&gt;ament_python&lt;/build_type&gt;
+  &lt;/export&gt;
+&lt;/package&gt;</code></pre>
+<p><strong>Dependência não é instalação:</strong> <code>package.xml</code> declara o contrato; <code>--packages-up-to sub</code> inclui dependências locais no build. Bibliotecas do sistema precisam já estar instaladas ou ser resolvidas com rosdep. Não adicione <code>robcomp_util</code> a <code>install_requires</code> esperando que pip instale um pacote ROS local.</p>
+<p>Na cópia enviada de <code>robcomp_util/package.xml</code>, acrescente <code>&lt;depend&gt;nav_msgs&lt;/depend&gt;</code> e <code>&lt;exec_depend&gt;python3-numpy&lt;/exec_depend&gt;</code>. Ajustar apenas o manifesto de sub não corrige a declaração do utilitário.</p>
+<h4>Construir, carregar e localizar</h4>
+<pre><code class="language-bash">cd ~/colcon_ws
+# Use rosdep antes da prova, se houver dependências de sistema ausentes:
+# rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install --packages-up-to sub
+source ~/colcon_ws/install/setup.bash
+ros2 pkg executables sub
+ros2 run sub first_node
+# Depois de encerrar com Ctrl+C, se houver testes configurados:
+colcon test --packages-select sub
+colcon test-result --verbose</code></pre>
+<p><strong>Esperado:</strong> build sem pacotes falhos/abortados, executáveis listados e contador aparecendo. Testes de estilo gerados pelo pkg create podem exigir cabeçalhos e docstrings do projeto. Não confunda sucesso de build ou testes de estilo com comprovação do comportamento no robô.</p>
+</article>
+<article id="passo33" class="card searchable"><h3>3.3 Criar Publishers e Subscribers e testar a conexão</h3>
+<ol><li>Copie os dois arquivos completos abaixo para os caminhos indicados em 3.2; salve, faça build e source.</li><li>O publisher publica <code>std_msgs/msg/String</code> em <code>/prova/status</code>. O subscriber usa o mesmo nome/tipo, além da odometria real.</li><li>Use três terminais com source: um por nó e um para inspeção.</li></ol><h4>first_node.py</h4>
+<div data-reuse="modelo-pub"><a href="#modelo-pub">Abrir o código completo e copiável do modelo.</a></div><h4>second_node.py</h4><div data-reuse="modelo-sub"><a href="#modelo-sub">Abrir o código completo e copiável do modelo.</a></div><pre><code class="language-bash"># Terminal A:
+ros2 run sub first_node
+# Terminal B:
+ros2 run sub second_node
+# Terminal C:
+ros2 topic echo /prova/status --once
+ros2 topic info /prova/status -v
+ros2 node info /second_node
+ros2 interface show nav_msgs/msg/Odometry</code></pre>
+<p><strong>Resultado esperado:</strong> A publica contador, B recebe o texto e C mostra <code>data</code>. /odom só terá valores se um robô, simulador ou bag estiver publicando. Não confunda “nó executa” com “sensor chegou”.</p>
+<p><strong>Escolha da mensagem:</strong> texto → String com <code>data</code>; booleano → Bool com <code>data</code>; posição/orientação estimada → Odometry; varredura → LaserScan; velocidade desejada → Twist. Em Python importe de <code>pacote.msg</code>; no CLI escreva <code>pacote/msg/Tipo</code>.</p>
+</article>
+<article id="passo34" class="card searchable"><h3>3.4 Fazer o robô andar para frente e confirmar a parada</h3>
+<ol><li>Inicie o robô/simulador pelo procedimento do laboratório. Confira <code>ros2 topic info /cmd_vel -v</code>: deve existir o subscriber da base com tipo Twist.</li><li>Feche teleop e outros controladores. Prepare área livre e acesso à parada da base.</li><li>Copie <code>frente.py</code>, construa o pacote e execute o modelo. Observe as velocidades em outro terminal.</li><li>Aos 3 s, confirme comando zero e imobilidade física. Depois teste Ctrl+C em execução separada e confirme novamente.</li></ol>
+<div data-reuse="modelo-front"><a href="#modelo-front">Abrir o código completo e copiável do modelo.</a></div><pre><code class="language-bash"># Terminal A:
+ros2 run sub frente
+# Terminal B:
+ros2 topic echo /cmd_vel
+# Pedido manual de zero, após encerrar outros publishers de movimento:
+ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.0}, angular: {z: 0.0}}'</code></pre>
+<p><strong>Esperado:</strong> <code>linear.x: 0.1</code> por cerca de 3 s; depois <code>linear.x: 0.0</code> e <code>angular.z: 0.0</code>. Comandos observados no tópico não provam que as rodas se moveram ou pararam: valide também a base. Para andar uma distância medida, use o modelo por odometria de 3.1.</p>
+</article>
+<article id="passo35" class="card searchable"><h3>3.5 Acessar a câmera ROS, converter e visualizar</h3>
+<ol><li>Descubra os tópicos e tipos reais no sistema ativo. Os nomes dos anexos são candidatos confirmados no código, não garantia de que o driver esteja publicando agora.</li><li>Veja a câmera com rqt_image_view antes de depurar seu processamento. Selecione o tópico/transporte existente.</li><li>Copie o código abaixo para image_subscriber.py. Escolha Image/raw ou CompressedImage/compressed; o parâmetro comprimida já ajusta o conjunto.</li><li>Confirme a mensagem “Primeira imagem” e suas dimensões. Acrescente segmentação/detecção em image_callback depois da conversão.</li></ol>
+<pre><code class="language-bash">ros2 topic list -t
+ros2 topic info /camera/image_raw -v
+ros2 topic hz /camera/image_raw
+ros2 run rqt_image_view rqt_image_view
+# Modelo com imagem raw:
+ros2 run sub image_subscriber
+# Alternativa compressed, em uma execução separada:
+ros2 run sub image_subscriber --ros-args -p comprimida:=true
+# Exemplo sem janela gráfica:
+ros2 run sub image_subscriber --ros-args -p mostrar:=false
+# Pausar / retomar processamento, mantendo o nome real da base:
+ros2 topic pub --once /vision/image_flag std_msgs/msg/String '{data: "false"}'
+ros2 topic pub --once /vision/image_flag std_msgs/msg/String '{data: "true"}'</code></pre><div data-reuse="modelo-camera"><a href="#modelo-camera">Abrir o código completo e copiável do modelo.</a></div>
+<div class="tablewrap"><table><thead><tr><th>Transporte</th><th>Tipo</th><th>Conversão</th></tr></thead><tbody><tr><td>/camera/image_raw</td><td>sensor_msgs/msg/Image</td><td>imgmsg_to_cv2(msg, 'bgr8')</td></tr><tr><td>/camera/image_raw/compressed</td><td>sensor_msgs/msg/CompressedImage</td><td>compressed_imgmsg_to_cv2(msg, 'bgr8')</td></tr></tbody></table></div>
+<p><strong>Outro nome de tópico:</strong> passe, por exemplo, <code>--ros-args -p topico_imagem:=/NOME_CONFIRMADO</code> e mantenha <code>comprimida</code> coerente com o tipo. Para compressed, inspecione também seu tópico com <code>info</code> e <code>hz</code>.</p>
+<p><strong>Se continuar preto:</strong> frequência zero sugere ausência de mensagens; frequência positiva com rqt exibindo normalmente concentra a investigação no seu tipo/conversão/GUI. Se rqt também recebe frames escuros, investigue a câmera/driver/iluminação. Sem ambiente gráfico, use <code>mostrar:=false</code> desde o início. Teclar q fecha a janela; Ctrl+C encerra o nó.</p>
+</article>
+</section>
+<article id="final" class="card searchable"><h3>Checagem final pré-prova</h3>
+<ul class="checks">
+<li><label><input type="checkbox" data-check="f1"><span>Abri este HTML offline no computador que usarei e testei índice, busca e botão copiar.</span></label></li>
+<li><label><input type="checkbox" data-check="f2"><span>Localizei meus códigos e arquivos no ambiente Ubuntu; confirmei o acesso ao SSD ou à cópia autorizada.</span></label></li>
+<li><label><input type="checkbox" data-check="f3"><span>Sei qual distribuição ROS está instalada e como carregar base e workspace em cada terminal.</span></label></li>
+<li><label><input type="checkbox" data-check="f4"><span>Sei o que cb faz no computador; não dependo de um atalho desconhecido.</span></label></li>
+<li><label><input type="checkbox" data-check="f5"><span>Consigo explicar pacote × módulo × executável × nó × tópico × tipo de mensagem.</span></label></li>
+<li><label><input type="checkbox" data-check="f6"><span>Consigo criar o pacote, ajustar dependências e entry_points, fazer build/source e executar.</span></label></li>
+<li><label><input type="checkbox" data-check="f7"><span>Testei publisher/subscriber, recepção de odometria e acesso à câmera com ferramentas ROS.</span></label></li>
+<li><label><input type="checkbox" data-check="f8"><span>Consigo conferir tipo, campos e QoS, e aguardo sensores antes de usar os atributos.</span></label></li>
+<li><label><input type="checkbox" data-check="f9"><span>Sei distinguir serviço, Action ROS e as ações locais das bases da disciplina.</span></label></li>
+<li><label><input type="checkbox" data-check="f10"><span>Validei estados, critério de término, ausência de odometria, comando zero e parada física.</span></label></li>
+<li><label><input type="checkbox" data-check="f11"><span>Confirmei as regras atuais de consulta da avaliação e organizei os arquivos permitidos.</span></label></li>
+</ul><p class="small">As marcações são lembradas neste navegador quando o armazenamento local é permitido. O HTML baixado não depende desse armazenamento.</p>
+</article>
+<article id="fontes" class="card searchable"><h3>Fontes, convenções e limites da verificação</h3>
+<p><strong>Anexos efetivamente usados:</strong> RobComp-main.zip — base.py, base_action.py, base_control.py, image_subscriber.py e anotações dos capítulos; robcomp_util-main.zip — package.xml, setup.py, setup.cfg, odom.py, laser.py, andar.py e controle_andar.py. O histórico disponível orientou explicações sobre callback, herança, dependências, cb, build/source e conexão. O texto integral do par de pergunta e resposta anterior não consta no recorte recebido; não foram inventados detalhes ausentes.</p>
+<div class="tablewrap"><table><thead><tr><th>Nome encontrado nos anexos</th><th>Tipo / função</th></tr></thead><tbody><tr><td>/cmd_vel</td><td>geometry_msgs/msg/Twist · comando de velocidade</td></tr><tr><td>/odom</td><td>nav_msgs/msg/Odometry · odometria</td></tr><tr><td>/scan</td><td>sensor_msgs/msg/LaserScan · distâncias</td></tr><tr><td>/camera/image_raw</td><td>sensor_msgs/msg/Image</td></tr><tr><td>/camera/image_raw/compressed</td><td>sensor_msgs/msg/CompressedImage</td></tr><tr><td>/vision/image_flag</td><td>std_msgs/msg/String · “true”/“false” na base de visão</td></tr><tr><td>/poweron_yolo</td><td>std_msgs/msg/Bool · ativação específica do detector da base</td></tr><tr><td>/amcl_pose</td><td>geometry_msgs/msg/PoseWithCovarianceStamped · localização citada no capítulo 8</td></tr><tr><td>robcomp_util</td><td>Executáveis reais: test_odom, test_laser, andar, controle_andar</td></tr></tbody></table></div>
+<p><strong>Site da disciplina consultado em 29/11/2026:</strong></p><ul>
+<li><a href="https://insper.github.io/robotica-computacional/">Página inicial da disciplina</a></li>
+<li><a href="https://insper.github.io/robotica-computacional/modulos/02-intro-ros/atividades/3-creating-package/">Criação de pacotes</a></li>
+<li><a href="https://insper.github.io/robotica-computacional/modulos/03-laser-e-robo/atividades/2-estrutura-basica/">Estrutura básica e ações locais</a></li>
+<li><a href="https://insper.github.io/robotica-computacional/modulos/03-laser-e-robo/atividades/3-odometria/">Odometria</a> e <a href="https://insper.github.io/robotica-computacional/modulos/03-laser-e-robo/atividades/4-laser/">laser</a></li>
+<li><a href="https://insper.github.io/robotica-computacional/modulos/06-visao-p3/atividades/1-image_subscriber/">Visão na ROS 2</a></li></ul>
+<p><strong>Documentação primária complementar:</strong> <a href="https://github.com/ros2/ros2_documentation">fontes oficiais da documentação ROS 2</a>, <a href="https://github.com/ros2/rclpy">rclpy</a> e <a href="https://github.com/ros2/examples">exemplos oficiais</a>. A consulta direta a algumas páginas de docs.ros.org foi bloqueada; foram usados também os trechos oficiais indexados e os códigos anexados. Os links são opcionais para aprofundar; o guia não carrega nenhum recurso externo.</p>
+<p class="small">Verificação do material: sintaxe dos modelos Python e JavaScript, estrutura HTML e referências internas. A execução em navegador não foi confirmada neste ambiente. Build e execução no ROS/robô devem ser confirmados no ambiente do laboratório; não foram executados em hardware nesta preparação. O guia cobre os tipos de tarefa solicitados e não substitui os enunciados de visão avançada, SLAM e navegação.</p>
+</article>
+<footer><p class="small">Guia pessoal de estudo · RobComp / Insper · Adaptado aos arquivos enviados. Use a busca ou o índice para voltar ao modelo necessário.</p><a href="#inicio">Voltar ao início ↑</a></footer></main>
+<script>
+'use strict';
+// Captura a versão autocontida antes de adicionar realces e repetir modelos.
+const originalHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const commandRows = [["ros2 run", "ros2 run PACOTE EXECUTAVEL", "Inicia um executável registrado no pacote. Aqui sub reconstrói um pacote didático com o nome já usado nas anotações da disciplina.", "ros2 run sub first_node", "Ilustrativa: logs periódicos do nó first_node; o processo fica em execução até Ctrl+C."], ["ros2 run", "ros2 run PACOTE EXECUTAVEL --ros-args -r ORIGEM:=DESTINO", "Remapeia um tópico usado pelo nó, sem editar seu código.", "ros2 run sub first_node --ros-args -r /prova/status:=/prova/status_teste", "Ilustrativa: as mensagens passam a sair em /prova/status_teste; confirme com ros2 topic list."], ["ros2 topic", "ros2 topic list", "Lista os tópicos descobertos no domínio ROS atual.", "ros2 topic list", "Ilustrativa: /odom, /scan, /cmd_vel, /parameter_events e /rosout; a lista depende dos nós ativos."], ["ros2 topic", "ros2 topic list -t", "Lista os tópicos e seus tipos de mensagem.", "ros2 topic list -t", "Ilustrativa: /odom [nav_msgs/msg/Odometry] e /scan [sensor_msgs/msg/LaserScan]."], ["ros2 topic", "ros2 topic echo TOPICO --once", "Mostra uma mensagem recebida e encerra. Sem mensagens, continua esperando.", "ros2 topic echo /prova/status --once", "Ilustrativa: data: 'Estudando ROS 2: 0' e ---; o contador depende do instante recebido."], ["ros2 topic", "ros2 topic echo TOPICO --qos-reliability best_effort", "Observa um sensor com assinatura BEST_EFFORT, compatível também com publisher RELIABLE.", "ros2 topic echo /scan --qos-reliability best_effort", "Ilustrativa: cabeçalho, angle_min, angle_increment, ranges e outros campos de LaserScan."], ["ros2 topic", "ros2 topic pub --once TOPICO TIPO 'YAML'", "Publica uma única mensagem. Aqui o exemplo envia velocidade zero.", "ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.0}, angular: {z: 0.0}}'", "Ilustrativa: publisher: beginning loop e publishing #1; o robô recebe uma solicitação de parada se houver comunicação."], ["ros2 topic", "ros2 topic pub --rate HZ TOPICO TIPO 'YAML'", "Publica mensagens repetidamente na frequência solicitada; finalize com Ctrl+C.", "ros2 topic pub --rate 2 /prova/status std_msgs/msg/String '{data: teste}'", "Ilustrativa: publishing #1, publishing #2...; a frequência efetiva depende do sistema."], ["ros2 topic", "ros2 topic info TOPICO -v", "Mostra tipo, número de publishers/subscribers e QoS de cada endpoint.", "ros2 topic info /odom -v", "Ilustrativa: Type: nav_msgs/msg/Odometry, Publisher count: 1 e detalhes de Reliability/Durability."], ["ros2 topic", "ros2 topic hz TOPICO", "Estima a frequência das mensagens recebidas pela própria ferramenta.", "ros2 topic hz /odom", "Ilustrativa: average rate: 20.0, min/max e std dev; não é uma frequência garantida. Sem dados, pode ficar silencioso."], ["ros2 node", "ros2 node list", "Lista os nomes dos nós descobertos.", "ros2 node list", "Ilustrativa: /first_node e /second_node, quando esses nós estiverem rodando."], ["ros2 node", "ros2 node info NOME_DO_NO", "Mostra os publishers, subscribers, serviços e ações de um nó.", "ros2 node info /second_node", "Ilustrativa: seção Subscribers com /odom e tipo nav_msgs/msg/Odometry, conforme o código executado."], ["ros2 service", "ros2 service list -t", "Lista os serviços disponíveis com os respectivos tipos.", "ros2 service list -t", "Ilustrativa: /prova/zerar [std_srvs/srv/Trigger], além dos serviços de parâmetros dos nós."], ["ros2 service", "ros2 service type NOME_DO_SERVICO", "Consulta o tipo exigido por um serviço.", "ros2 service type /prova/zerar", "Ilustrativa: std_srvs/srv/Trigger."], ["ros2 service", "ros2 service find TIPO", "Procura serviços que usam determinado tipo.", "ros2 service find std_srvs/srv/Trigger", "Ilustrativa: /prova/zerar, se o servidor correspondente estiver ativo."], ["ros2 service", "ros2 service call NOME TIPO 'YAML'", "Envia uma requisição e aguarda a resposta do servidor.", "ros2 service call /prova/zerar std_srvs/srv/Trigger '{}'", "Ilustrativa: success=True e uma mensagem definida pelo servidor. Trigger tem requisição vazia."], ["ros2 param", "ros2 param list [NOME_DO_NO]", "Lista os parâmetros declarados de um nó ou de todos os nós descobertos.", "ros2 param list /first_node", "Ilustrativa: prefixo e use_sim_time, conforme as declarações do nó."], ["ros2 param", "ros2 param get NOME_DO_NO PARAMETRO", "Lê o valor atual de um parâmetro.", "ros2 param get /first_node prefixo", "Ilustrativa: String value is: Estudando ROS 2."], ["ros2 param", "ros2 param set NOME_DO_NO PARAMETRO VALOR", "Solicita a alteração de um parâmetro; o tipo e as validações do nó precisam aceitar o valor.", "ros2 param set /first_node prefixo 'Revisando'", "Ilustrativa: Set parameter successful; o efeito no comportamento depende de o código reler ou tratar a mudança."], ["ros2 param", "ros2 param describe NOME_DO_NO PARAMETRO", "Exibe tipo, descrição e restrições declaradas do parâmetro.", "ros2 param describe /first_node prefixo", "Ilustrativa: Parameter name: prefixo e Type: string; a descrição pode estar vazia."], ["ros2 param", "ros2 param dump NOME_DO_NO > ARQUIVO.yaml", "Exporta os parâmetros para um arquivo YAML local.", "ros2 param dump /first_node > first_node.yaml", "Silêncio normal no terminal por causa do redirecionamento; o arquivo contém /first_node e ros__parameters."], ["ros2 param", "ros2 param load NOME_DO_NO ARQUIVO.yaml", "Carrega parâmetros de um YAML em um nó que já está rodando.", "ros2 param load /first_node first_node.yaml", "Ilustrativa: mensagens de sucesso ou falha para os parâmetros; conferir o nome do nó no YAML."], ["ros2 pkg", "ros2 pkg create --build-type ament_python PACOTE --dependencies DEPENDENCIAS", "Cria a estrutura de um novo pacote Python. Execute em ~/colcon_ws/src e apenas se sub ainda não existir.", "ros2 pkg create --build-type ament_python sub --dependencies rclpy std_msgs nav_msgs sensor_msgs geometry_msgs std_srvs cv_bridge robcomp_util", "Ilustrativa: creating folder .../sub, package.xml, setup.py, setup.cfg, resource/ e módulo Python."], ["ros2 pkg", "ros2 pkg list", "Lista os pacotes encontrados nos ambientes ROS carregados.", "ros2 pkg list", "Ilustrativa: robcomp_util e sub após build e source corretos; muitos outros pacotes também aparecem."], ["ros2 pkg", "ros2 pkg executables PACOTE", "Lista os executáveis registrados para um pacote instalado.", "ros2 pkg executables sub", "Ilustrativa: sub first_node e sub second_node, se esses entry_points já foram instalados."], ["ros2 pkg", "ros2 pkg prefix PACOTE", "Mostra qual instalação do pacote está sendo usada pelo terminal.", "ros2 pkg prefix robcomp_util", "Ilustrativa: /home/USUARIO/colcon_ws/install/robcomp_util; outro caminho revela um underlay/overlay diferente."], ["colcon build/test", "colcon build --symlink-install", "Constrói os pacotes do workspace; execute em ~/colcon_ws.", "colcon build --symlink-install", "Ilustrativa: Starting >>> ... e Summary: N packages finished; confira erros e pacotes abortados."], ["colcon build/test", "colcon build --symlink-install --packages-up-to PACOTE", "Constrói o pacote escolhido e as dependências dele que estão no workspace.", "colcon build --symlink-install --packages-up-to sub", "Ilustrativa: robcomp_util e sub construídos, se a dependência estiver declarada e ambos estiverem em src/."], ["colcon build/test", "colcon test --packages-select PACOTE", "Executa os testes instalados/configurados do pacote; não substitui testar o comportamento no robô.", "colcon test --packages-select sub", "Ilustrativa: Starting >>> sub e resumo de execução; consulte test-result para os resultados detalhados."], ["colcon build/test", "colcon test-result --verbose", "Exibe os resultados de testes gravados no workspace.", "colcon test-result --verbose", "Ilustrativa: Summary: ... tests, 0 errors, 0 failures; zero testes executados não comprova funcionamento."], ["source", "source /opt/ros/DISTRO/setup.bash", "Carrega a instalação base da ROS 2 no terminal Bash atual. Substitua DISTRO pela distribuição realmente instalada.", "source /opt/ros/humble/setup.bash", "Silêncio normal quando funciona. O exemplo pressupõe Humble instalado; adapte para Jazzy ou a versão do laboratório."], ["source", "source ~/colcon_ws/install/setup.bash", "Carrega o workspace construído no terminal atual; faça isso em cada terminal que executará seus pacotes.", "source ~/colcon_ws/install/setup.bash", "Silêncio normal. Depois, ros2 pkg prefix sub deve localizar a instalação do workspace."], ["rqt", "rqt", "Abre o ambiente gráfico de ferramentas e plugins da ROS 2.", "rqt", "Janela gráfica do rqt; a disponibilidade dos plugins depende da instalação."], ["rqt", "ros2 run rqt_graph rqt_graph", "Abre o grafo de nós e tópicos para verificar as conexões descobertas.", "ros2 run rqt_graph rqt_graph", "Janela com nós e tópicos ativos; atualize o grafo se acabou de iniciar um nó."], ["rqt", "ros2 run rqt_image_view rqt_image_view", "Abre um visualizador de imagens ROS; selecione o tópico e o transporte disponíveis.", "ros2 run rqt_image_view rqt_image_view", "Janela que mostra a câmera ao selecionar /camera/image_raw e receber imagens; sem dados, a área pode ficar vazia."], ["rviz", "ros2 run rviz2 rviz2", "Abre a visualização 3D para LaserScan, TF, mapas, odometria e outros dados.", "ros2 run rviz2 rviz2", "Janela do RViz. Escolha um Fixed Frame existente e adicione displays; abrir a janela não configura os sensores automaticamente."], ["ros2 launch", "ros2 launch PACOTE ARQUIVO.launch.py", "Executa a configuração de nós de um launch instalado pelo pacote.", "ros2 launch sub estudo.launch.py", "Ilustrativa: processos dos nós iniciados, com seus logs; confirme nomes e tópicos na configuração do arquivo."], ["ros2 launch", "ros2 launch PACOTE ARQUIVO.launch.py --show-args", "Lista os argumentos declarados pelo launch sem iniciar normalmente seus nós.", "ros2 launch sub estudo.launch.py --show-args", "Ilustrativa: argumento prefixo, com padrão Estudando ROS 2."], ["ros2 bag", "ros2 bag record -o PASTA TOPICO1 TOPICO2", "Grava os tópicos selecionados até Ctrl+C. O exemplo registra somente sensores.", "ros2 bag record -o prova_sensores /odom /scan", "Ilustrativa: mensagens de gravação e pasta prova_sensores com metadados e dados; encerre com Ctrl+C para finalizar."], ["ros2 bag", "ros2 bag info PASTA", "Mostra duração, quantidade de mensagens e tópicos de uma gravação.", "ros2 bag info prova_sensores", "Ilustrativa: Duration, Messages e Topic information para /odom e /scan; valores dependem da gravação."], ["ros2 bag", "ros2 bag play PASTA --topics TOPICO1 TOPICO2", "Republica apenas os tópicos selecionados da gravação. Use uma sessão de teste sem publishers reais dos mesmos sensores.", "ros2 bag play prova_sensores --topics /odom /scan", "Ilustrativa: reprodução de /odom e /scan. O filtro exclui /cmd_vel e evita reproduzir comandos de movimento."]];
+const escapeHTML = text => text.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const commandsContainer = document.getElementById('comandos');
+for (const group of [...new Set(commandRows.map(row => row[0]))]) {
+    const section = document.createElement('div');
+    section.className = 'cmdgroup';
+    const heading = document.createElement('h3');
+    heading.textContent = group;
+    section.append(heading);
+    const wrapper = document.createElement('div');
+    wrapper.className = 'tablewrap';
+    const table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th scope="col">Sintaxe / função</th><th scope="col">Exemplo copiável</th><th scope="col">Saída esperada</th></tr></thead>';
+    const body = document.createElement('tbody');
+    for (const row of commandRows.filter(row => row[0] === group)) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td><code>' + escapeHTML(row[1]) + '</code><p>' + escapeHTML(row[2]) + '</p></td><td><pre><code class="language-bash">' + escapeHTML(row[3]) + '</code></pre></td><td>' + escapeHTML(row[4]) + '</td>';
+        body.append(tr);
+    }
+    table.append(body); wrapper.append(table); section.append(wrapper); commandsContainer.append(section);
+}
+// Os passos guiados recebem uma cópia integral do mesmo modelo, sem divergência.
+document.querySelectorAll('[data-reuse]').forEach(target => {
+    const source = document.getElementById(target.dataset.reuse);
+    if (!source) return;
+    const clone = source.cloneNode(true);
+    clone.removeAttribute('id');
+    target.replaceChildren(clone);
+});
+// Realce simples sem bibliotecas: strings e comentários são reconhecidos antes das palavras.
+const tokens = /#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:and|as|break|class|continue|def|elif|else|except|False|finally|for|from|if|import|in|is|None|not|or|pass|raise|return|True|try|while|with)\b|\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b/g;
+document.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+    const raw = code.textContent;
+    if (code.classList.contains('language-python') || code.classList.contains('language-bash')) {
+        let output = '', cursor = 0;
+        for (const match of raw.matchAll(tokens)) {
+            output += escapeHTML(raw.slice(cursor, match.index));
+            const token = match[0];
+            const kind = token.startsWith('#') ? 'comment' : /^["']/.test(token) ? 'str' : /^\d/.test(token) ? 'num' : 'kw';
+            output += '<span class="' + kind + '">' + escapeHTML(token) + '</span>';
+            cursor = match.index + token.length;
+        }
+        code.innerHTML = output + escapeHTML(raw.slice(cursor));
+    }
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'copy'; button.textContent = 'Copiar';
+    button.setAttribute('aria-label', 'Copiar este bloco de código');
+    button.addEventListener('click', async () => {
+        let copied = false;
+        try { await navigator.clipboard.writeText(raw); copied = true; } catch (_) {
+            const input = document.createElement('textarea');
+            input.value = raw; input.style.position = 'fixed'; input.style.top = '0'; input.style.opacity = '0';
+            document.body.append(input); input.focus(); input.select();
+            try { copied = document.execCommand('copy'); } catch (_) {}
+            input.remove(); button.focus();
+        }
+        button.textContent = copied ? 'Copiado!' : 'Selecione e use Ctrl+C';
+        if (!copied) {
+            const range = document.createRange(); range.selectNodeContents(code);
+            const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+        }
+        setTimeout(() => { button.textContent = 'Copiar'; }, 2200);
+    });
+    pre.append(button);
+});
+const inputSearch = document.getElementById('busca');
+const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filterGuide() {
+    const query = normalize(inputSearch.value.trim());
+    let count = 0;
+    document.querySelectorAll('.searchable').forEach(card => {
+        card.hidden = !!query && !normalize(card.textContent).includes(query);
+        if (!card.hidden) count++;
+        if (query && !card.hidden) card.querySelectorAll('details').forEach(detail => { detail.open = true; });
+    });
+    let lines = 0;
+    document.querySelectorAll('.cmdgroup').forEach(group => {
+        let visible = 0;
+        group.querySelectorAll('tbody tr').forEach(row => {
+            row.hidden = !!query && !normalize(group.querySelector('h3').textContent + ' ' + row.textContent).includes(query);
+            if (!row.hidden) visible++;
+        });
+        group.hidden = visible === 0; lines += visible;
+    });
+    document.getElementById('resultado').textContent = query ? count + ' seções e ' + lines + ' comandos encontrados.' : 'Guia completo: ' + lines + ' comandos. Digite para filtrar.';
+}
+inputSearch.addEventListener('input', filterGuide);
+function clearSearch() { inputSearch.value = ''; filterGuide(); }
+document.getElementById('limpar-busca').addEventListener('click', clearSearch);
+document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    clearSearch();
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) { let parent = target.parentElement; while (parent) { if (parent.tagName === 'DETAILS') parent.open = true; parent = parent.parentElement; } }
+}));
+document.querySelectorAll('[data-check]').forEach(box => {
+    const key = 'robcomp-guia-v1-' + box.dataset.check;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch (_) {}
+    box.addEventListener('change', () => { try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch (_) {} });
+});
+document.getElementById('limpar-checks').addEventListener('click', () => {
+    document.querySelectorAll('[data-check]').forEach(box => { box.checked = false; try { localStorage.removeItem('robcomp-guia-v1-' + box.dataset.check); } catch (_) {} });
+});
+document.getElementById('imprimir').addEventListener('click', () => { clearSearch(); window.print(); });
+document.getElementById('baixar').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([originalHTML], {type:'text/html;charset=utf-8'}));
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'guia_robcomp_ros2.html';
+    document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+filterGuide();
+</script>
+</body>
+</html>
